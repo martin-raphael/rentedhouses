@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Light Mode Luxury Colors */
+    --background: 0 0% 100%; /* Pure white */
+    --foreground: 215 25% 27%; /* A deep, rich charcoal */
+    --primary: 153 38% 34%; /* A sophisticated emerald green */
+    --primary-foreground: 0 0% 100%; /* White for contrast */
+    --secondary: 215 88% 39%; /* A deep sapphire blue */
+    --secondary-foreground: 0 0% 100%; /* White for contrast */
+    --muted: 210 40% 96%; /* A light gray for subtle backgrounds */
+    --muted-foreground: 215 16% 47%; /* A cool gray for text */
+  }
+
+  .dark {
+    /* Dark Mode Luxury Colors */
+    --background: 222 84% 5%; /* A very dark, rich charcoal */
+    --foreground: 0 0% 100%; /* Pure white */
+    --primary: 43 96% 56%; /* A bright, luxurious gold */
+    --primary-foreground: 222 84% 5%; /* Charcoal for contrast */
+    --secondary: 215 88% 39%; /* A deep sapphire blue */
+    --secondary-foreground: 0 0% 100%; /* White for contrast */
+    --muted: 215 25% 27%; /* A darker gray for subtle backgrounds */
+    --muted-foreground: 215 16% 47%; /* A cool gray for text */
+  }
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
